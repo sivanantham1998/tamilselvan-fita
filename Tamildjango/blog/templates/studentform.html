@@ -1,0 +1,23 @@
+{% extends 'index.html' %}
+{% block content %}
+<h1>
+    Students form
+</h1>
+
+{% for students in stu %}
+<li>
+    {{ students.email }} | {{ students.name }}
+      <a href="{% url 'delete_stu' students.id %}">
+        <button>Delete</button>
+    </a>
+    <a href="{% url 'edit_stu' students.id %}">
+        <button>Update</button>
+    </a>
+</li>
+{% endfor %}
+<form method="POST" action="/stuform/add/">
+    {% csrf_token %}
+    {{ stuform.as_p }}
+    <button type="submit">Save</button>
+</form>
+{% endblock %}
