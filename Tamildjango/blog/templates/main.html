@@ -1,0 +1,16 @@
+{% extends 'index.html' %}
+
+{% block content %}
+    <h2>
+        Main content  {{ id }}
+    </h2>
+
+    <ol>
+        {% for i in ar %}
+        <li>
+            {{ i }}
+        </li>
+        {% endfor %}
+    </ol>
+
+{% endblock %}
